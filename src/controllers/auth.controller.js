@@ -1,5 +1,5 @@
 const bcrypt = require('bcrypt');
-const User = require('../models/User');
+const User = require('../models/user');
 const { signAccess, signRefresh, verifyRefresh } = require('../utils/tokens');
 const crypto = require('crypto');
 

@@ -1,4 +1,4 @@
-const User = require('../models/User');
+const User = require('../models/user');
 
 exports.me = async (req, res) => {
   const user = await User.findById(req.user.id).select('_id name email address phone roles isEmailVerified createdAt updatedAt');

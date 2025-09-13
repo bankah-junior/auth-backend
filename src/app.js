@@ -30,6 +30,11 @@ app.use('/api', apiLimiter);
 // Swagger
 app.use('/docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
+// Heath check
+app.use('/api/health', (req, res) => {
+  res.json({ message: 'Online' });
+})
+
 // Routes
 app.use('/api/auth', authLimiter, authRoutes); // stricter limiter for auth
 app.use('/api/users', userRoutes);
