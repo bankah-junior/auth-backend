@@ -40,7 +40,7 @@ exports.login = async (req, res) => {
   const accessToken = signAccess({ sub: user._id.toString(), roles: user.roles, email: user.email });
   const refreshToken = signRefresh({ sub: user._id.toString() });
 
-  const refreshHash = require('crypto').createHash('sha256').update(refreshToken).digest('hex');
+  const refreshHash = crypto.createHash('sha256').update(refreshToken).digest('hex');
   user.refreshTokenHash = refreshHash;
   await user.save();
 
@@ -61,7 +61,7 @@ exports.refresh = async (req, res) => {
   const user = await User.findById(payload.sub).select('+refreshTokenHash');
   if (!user) return res.status(401).json({ error: 'User not found' });
 
-  const hash = require('crypto').createHash('sha256').update(refreshToken).digest('hex');
+  const hash = crypto.createHash('sha256').update(refreshToken).digest('hex');
   if (hash !== user.refreshTokenHash) {
     return res.status(401).json({ error: 'Refresh token revoked' });
   }
