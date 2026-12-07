@@ -28,10 +28,12 @@ app.use(morgan('combined'));
 app.use('/api', apiLimiter);
 
 // Swagger
-app.get('/docs.json', (req, res) => {
-  res.json(swaggerSpec);
-});
-app.use('/docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+if (process.env.NODE_ENV !== 'production') {
+  app.get('/docs.json', (req, res) => {
+    res.json(swaggerSpec);
+  });
+  app.use('/docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+}
 
 // Heath check
 app.use('/api/health', (req, res) => {
@@ -41,6 +43,10 @@ app.use('/api/health', (req, res) => {
 // Routes
 app.use('/api/auth', authLimiter, authRoutes); // stricter limiter for auth
 app.use('/api/users', userRoutes);
+
+app.use((req, res) => {
+  res.status(404).json({ error: 'Not found' });
+});
 
 // Centralized error handler
 app.use(errorHandler);
