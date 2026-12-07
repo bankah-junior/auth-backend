@@ -28,6 +28,9 @@ app.use(morgan('combined'));
 app.use('/api', apiLimiter);
 
 // Swagger
+app.get('/docs.json', (req, res) => {
+  res.json(swaggerSpec);
+});
 app.use('/docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
 // Heath check
